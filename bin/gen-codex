@@ -1,7 +1,8 @@
 #!/bin/sh
 set -eu
-case "${GEN_EFFORT:-medium}" in
-    low|medium|high|xhigh) effort=$GEN_EFFORT ;;
+effort=${GEN_EFFORT:-medium}
+case "$effort" in
+    low|medium|high|xhigh) ;;
     max) effort=xhigh ;;
     *) effort=medium ;;
 esac

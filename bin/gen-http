@@ -5,7 +5,8 @@ set -euo pipefail
 request=$(jq -Rs --arg model "$GEN_MODEL" \
     '{model:$model,messages:[{role:"user",content:.}]}')
 if [[ -n ${GEN_KEY:-} ]]; then
-    set -- -H @<(printf 'Authorization: Bearer %s\n' "$GEN_KEY")
+    exec 3<<<"Authorization: Bearer $GEN_KEY"
+    set -- --header @/dev/fd/3
 else
     set --
 fi
