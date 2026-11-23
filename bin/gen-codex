@@ -1,0 +1,13 @@
+#!/bin/sh
+set -eu
+case "${GEN_EFFORT:-medium}" in
+    low|medium|high|xhigh) effort=$GEN_EFFORT ;;
+    max) effort=xhigh ;;
+    *) effort=medium ;;
+esac
+set -- exec --sandbox read-only --ephemeral --skip-git-repo-check \
+    --color never -c 'approval_policy="never"' -c "model_reasoning_effort=\"$effort\""
+if [ "$effort" = low ] && [ -n "${NSH_FAST_MODEL:-}" ]; then
+    set -- "$@" --model "$NSH_FAST_MODEL"
+fi
+exec "${GEN_CODEX:-codex}" "$@" -
