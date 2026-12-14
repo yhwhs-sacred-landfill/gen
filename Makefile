@@ -8,7 +8,7 @@ GIT_ROOT ?= https://github.com
 PORTS_SOURCE ?= $(abspath ../..)
 PORTS_CACHE ?= $(if $(XDG_CACHE_HOME),$(XDG_CACHE_HOME),$(HOME)/.cache)/new-world
 LORD_PACKAGE := $(firstword $(wildcard $(PORTS_SOURCE)/thedynamiclinker/lord/package.mk $(PREFIX)/lib/new-world/package.mk))
-ifeq ($(LORD_PACKAGE)$(filter-out help clean,$(MAKECMDGOALS)),)
+ifeq ($(LORD_PACKAGE)$(filter-out help clean db,$(MAKECMDGOALS)),)
 .DEFAULT_GOAL := help
 .PHONY: help clean
 help:
@@ -34,3 +34,7 @@ $(LORD_PACKAGE):
 endif
 include $(LORD_PACKAGE)
 endif
+
+
+.PHONY: db
+db: ; @cat -- README.md
